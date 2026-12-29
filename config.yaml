@@ -1,0 +1,63 @@
+# AI Drone Rescue - Configuration File
+
+# Model Configuration
+# NOTE: This project REQUIRES GPU/CUDA. CPU mode is disabled.
+# MANDATORY: YOLOv8x ONLY - No other models allowed (no YOLOv11, no other variants)
+model:
+  yolo:
+    variant: "yolov8x.pt" # FIXED: YOLOv8x only - NEVER change this
+    conf_threshold: 0.5
+    iou_threshold: 0.45
+    device: "cuda" # REQUIRED: CUDA only - CPU fallback disabled
+    img_size: 640
+    person_class_id: 0 # COCO dataset person class
+    epochs: 100 # FIXED: Total 100 epochs (continue from epoch 50)
+
+  classifier:
+    type: "learned" # Options: learned, heuristic, hybrid
+    model_path: "models/needs_help_classifier.pth"
+    input_size: [128, 128]
+    threshold: 0.6
+    device: "cuda"
+
+# Heuristic Configuration
+heuristic:
+  aspect_ratio_threshold: 1.5 # width/height ratio for lying posture
+  stationary_frames: 8 # Number of frames to consider stationary
+  movement_threshold: 0.05 # Relative bbox center movement threshold
+  enable_posture_check: true
+  enable_movement_check: true
+
+# Camera Configuration
+camera:
+  laptop_source: 0 # 0 for default webcam
+  jetson_source: "/dev/video0"
+  fps: 30
+  resolution: [640, 480]
+
+# Output Configuration
+output:
+  display: true
+  save_frames: false
+  save_path: "output/frames"
+  json_output: true
+  json_path: "output/detections.json"
+  video_output: false
+  video_path: "output/detection_video.mp4"
+  bbox_color: [0, 255, 0] # Green for normal
+  bbox_needs_help_color: [0, 0, 255] # Red for needs help
+  bbox_thickness: 2
+
+# Jetson Nano TensorRT Configuration
+jetson:
+  engine_path: "models/yolov8x.engine"
+  fp16_mode: true
+  max_batch_size: 1
+  workspace_size: 1073741824 # 1GB
+
+# Demo Configuration
+demo:
+  duration: 7 # seconds
+  fps: 30
+  output_path: "demo.mp4"
+  test_video: null # Use null for webcam, or path to video file

@@ -1,0 +1,30 @@
+# VisDrone Dataset Configuration for YOLOv8
+# Person Detection from Aerial Imagery
+
+# Dataset root directory (relative to project root)
+path: datasets/VisDrone
+
+# Train/Val/Test splits (relative to path)
+train: images/train
+val: images/val
+test: images/test  # optional
+
+# Number of classes
+nc: 1
+
+# Class names
+names:
+  0: person
+
+# Dataset information
+# VisDrone is a large-scale benchmark for drone-based computer vision
+# Contains aerial images with various objects including pedestrians
+# Images are captured from different altitudes and angles
+# Challenging scenarios: occlusion, small objects, varying scales
+
+# Training notes:
+# - Focus on person class (class_id=0 in COCO/VisDrone)
+# - Images are typically 1920x1080 or similar high resolution
+# - Objects can be very small (aerial view)
+# - Recommended imgsz: 640 or higher
+# - Use strong augmentation for better generalization
